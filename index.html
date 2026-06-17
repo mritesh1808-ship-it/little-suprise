@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Best Friend ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(-45deg,#ff9a9e,#fbc2eb,#a18cd1,#8ec5fc);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+height:100vh;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.page{
+display:none;
+height:100vh;
+padding:25px;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+.active{
+display:flex;
+}
+
+.glass{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+max-width:500px;
+width:100%;
+box-shadow:0 8px 30px rgba(0,0,0,.2);
+}
+
+h1{
+font-size:2rem;
+margin-bottom:20px;
+}
+
+.quote{
+font-size:1.1rem;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+button{
+padding:14px 30px;
+border:none;
+border-radius:40px;
+background:white;
+color:#7b2cbf;
+font-weight:700;
+cursor:pointer;
+}
+
+button:active{
+transform:scale(.95);
+}
+
+.card{
+margin:12px 0;
+padding:15px;
+background:rgba(255,255,255,.15);
+border-radius:15px;
+}
+
+#gameArea{
+width:100%;
+height:60vh;
+position:relative;
+overflow:hidden;
+border-radius:20px;
+background:rgba(255,255,255,.1);
+}
+
+.heart{
+position:absolute;
+font-size:35px;
+cursor:pointer;
+animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+from{
+top:-50px;
+}
+to{
+top:100%;
+}
+}
+
+#score{
+font-size:22px;
+margin:15px;
+}
+
+.final{
+font-size:1.3rem;
+line-height:2;
+}
+
+.star{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:float 10s linear infinite;
+opacity:.5;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100vh);
+}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+<div class="glass">
+<h1>For My Best Friend ❤️</h1>
+
+<p class="quote">
+"Some people make the world brighter just by being in it."
+</p>
+
+<button onclick="nextPage(2)">
+Begin Journey ✨
+</button>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+<div class="glass">
+
+<h1>You Are Special 🌸</h1>
+
+<div class="card">✨ Your kindness inspires others.</div>
+<div class="card">🌷 Your smile brightens difficult days.</div>
+<div class="card">⭐ Your support means everything.</div>
+<div class="card">💫 You make life more beautiful.</div>
+
+<p class="quote">
+"Your kindness leaves footprints on hearts you'll never see."
+</p>
+
+<button onclick="nextPage(3)">
+Continue →
+</button>
+
+</div>
+</section>
+
+<!-- PAGE 3 GAME -->
+
+<section class="page" id="page3">
+
+<div class="glass">
+
+<h1>Mini Game 🎮</h1>
+
+<p>Catch 10 Hearts To Unlock</p>
+
+<div id="score">Score: 0</div>
+
+<div id="gameArea"></div>
+
+</div>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+<div class="glass">
+
+<h1>Secret Messages 💌</h1>
+
+<div class="card">
+Thank you for every laugh we've shared.
+</div>
+
+<div class="card">
+Thank you for always being yourself.
+</div>
+
+<div class="card">
+The world is better because you're in it.
+</div>
+
+<div class="card">
+You are appreciated more than you realize.
+</div>
+
+<p class="quote">
+"Friendship isn't about who you've known longest. It's about who walked in and stayed."
+</p>
+
+<button onclick="nextPage(5)">
+Final Surprise ❤️
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+<div class="glass">
+
+<h1>Final Surprise 👑</h1>
+
+<p class="final">
+A true friend is one of life's greatest gifts.<br><br>
+
+Thank you for being part of my story.<br><br>
+
+No matter where life takes us,<br>
+you'll always have a special place in my heart ❤️
+</p>
+
+<br>
+
+<button onclick="celebrate()">
+Celebrate 🎉
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+for(let i=0;i<50;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(5+Math.random()*10)+"s";
+document.body.appendChild(s);
+}
+
+function nextPage(num){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById("page"+num)
+.classList.add("active");
+
+if(num===3){
+startGame();
+}
+}
+
+let score=0;
+let started=false;
+
+function startGame(){
+
+if(started)return;
+
+started=true;
+
+const game=document.getElementById("gameArea");
+
+const interval=setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=
+Math.random()*90+"%";
+
+heart.onclick=function(){
+
+score++;
+
+document.getElementById("score")
+.innerText="Score: "+score;
+
+heart.remove();
+
+if(score>=10){
+
+clearInterval(interval);
+
+setTimeout(()=>{
+
+alert("You unlocked the next surprise! ❤️");
+
+nextPage(4);
+
+},500);
+}
+};
+
+game.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+},700);
+}
+
+function celebrate(){
+
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML="💖";
+
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+c.style.fontSize="30px";
+
+document.body.appendChild(c);
+
+c.animate([
+{transform:"translateY(0px)"},
+{transform:"translateY(100vh) rotate(720deg)"}
+],{
+duration:4000
+});
+
+setTimeout(()=>{
+c.remove();
+},4000);
+}
+
+alert("Thank You For Being My Best Friend ❤️");
+}
+</script>
+
+</body>
+</html>
